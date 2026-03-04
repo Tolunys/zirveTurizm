@@ -1,0 +1,205 @@
+/* Genel stil ayarları */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f8f9fb;
+  color: #1f2933;
+}
+
+/* Navbar */
+.navbar {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.navbar.scrolled {
+  background-color: rgba(15, 23, 42, 0.97) !important;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.35);
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.navbar-brand {
+  letter-spacing: 0.03em;
+}
+
+.nav-link {
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.2rem;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d6efd, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hero bölümü */
+.hero-section {
+  min-height: 100vh;
+  background-image: linear-gradient(
+      120deg,
+      rgba(15, 23, 42, 0.86),
+      rgba(15, 23, 42, 0.65)
+    ),
+    url("../img/zirvearkaplan.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: #fff;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.4), transparent 55%);
+  mix-blend-mode: screen;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.text-accent {
+  color: #38bdf8;
+}
+
+.info-card {
+  border-radius: 1.5rem;
+}
+
+.info-card h5 {
+  color: #0f172a;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #2563eb);
+  border: none;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #0d6efd);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.55);
+}
+
+.service-card,
+.info-box,
+.contact-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.service-card:hover,
+.info-box:hover,
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+.icon-wrapper {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(13, 110, 253, 0.08), rgba(56, 189, 248, 0.05));
+}
+
+/* Filo kartları */
+.fleet-card {
+  background-color: #ffffff;
+}
+
+.fleet-image {
+  width: 100%;
+  padding-top: 60%; /* yaklaşık 16:9 oran, responsive alan */
+  background-size: cover; /* resmi alanı tamamen kaplayacak şekilde kırparak doldur */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.fleet-1 {
+  background-image: url("../img/zirve1.png");
+}
+
+.fleet-2 {
+  background-image: url("../img/zirve2.png");
+}
+
+.fleet-3 {
+  background-image: url("../img/zirve3.png");
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  z-index: 1030;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:not(.show) {
+  transform: translateY(20px);
+}
+
+/* Formlar */
+input.form-control,
+textarea.form-control,
+select.form-select {
+  border-radius: 0.85rem;
+  border-color: #d1d5db;
+}
+
+input.form-control:focus,
+textarea.form-control:focus,
+select.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.18);
+}
+
+/* Bölüm başlıkları */
+section h2 {
+  letter-spacing: 0.03em;
+}
+
+/* Küçük ekran ayarları */
+@media (max-width: 991.98px) {
+  .hero-section {
+    text-align: center;
+  }
+
+  .info-card {
+    margin-top: 2rem;
+  }
+}
+
